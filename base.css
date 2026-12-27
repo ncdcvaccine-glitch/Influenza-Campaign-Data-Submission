@@ -12,3 +12,5 @@ dialog{border:0;border-radius:22px;padding:22px;width:min(440px,calc(100vw - 32p
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .camp{display:flex;font-weight:800;color:#fff;text-align:center;line-height:1.5}.camp span{flex:1;background:var(--blue);padding:7px 8px}.camp span+span{background:var(--red)}
 .wave{height:34px;background:url(wave.svg) center/100% 100% no-repeat;margin-bottom:-1px}
+.link{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:5px 14px;font-weight:800;font-size:14px;line-height:1.5;background:#eef1f5;color:#46566b;white-space:nowrap}
+.link::before{content:"";width:10px;height:10px;border-radius:50%;background:#8a99ab;flex:none}.link.on{background:#d3f2de;color:#0b5a2c}.link.on::before{background:#17a34a;box-shadow:0 0 0 4px #17a34a33}.link.off{background:#fbdcd8;color:#8b1620}.link.off::before{background:#d22e39}.link.config{background:#fff0b8;color:#5c4300}.link.config::before{background:#d99a00}

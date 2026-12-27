@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="إحصائية التطعيم">
-<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="base.css?v=4">
 <style>
 .in{width:100%;max-width:600px;margin-inline:auto;padding-inline:16px}
 header{background:#fff}.end{background:var(--deep);color:#fff;text-align:center;font-weight:700;font-size:15px;padding:4px 16px calc(14px + env(safe-area-inset-bottom))}
@@ -36,7 +36,7 @@ header img{height:46px}header p{font-weight:700;font-size:13px;line-height:1.35;
 .end span{display:block;font-weight:800;color:var(--sun)}.by{font-size:14px;font-weight:700;color:#dbe9f5}
 #date{font-size:17px;font-weight:700;color:var(--sun)}
 nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:3}
-nav .in{display:flex;gap:22px}main{padding-bottom:16px}form{background:#fff;border-radius:20px;box-shadow:0 4px 20px #1f4f8b1a;padding:4px 14px;margin-top:14px}.log{background:#fff;border-radius:20px;box-shadow:0 4px 20px #1f4f8b1a;padding:4px 16px;margin-top:14px}form .f:last-child,.log li:last-child{border:0}nav button{border:0;background:none;min-height:50px;font-weight:800;color:var(--mute);border-bottom:4px solid transparent;padding:0 2px}
+nav .in{display:flex;gap:22px;align-items:center}nav .link{margin-inline-start:auto}main{padding-bottom:16px}form{background:#fff;border-radius:20px;box-shadow:0 4px 20px #1f4f8b1a;padding:4px 14px;margin-top:14px}.log{background:#fff;border-radius:20px;box-shadow:0 4px 20px #1f4f8b1a;padding:4px 16px;margin-top:14px}form .f:last-child,.log li:last-child{border:0}nav button{border:0;background:none;min-height:50px;font-weight:800;color:var(--mute);border-bottom:4px solid transparent;padding:0 2px}
 nav button[aria-selected=true]{color:var(--blue);border-color:var(--red)}
 .note{border-radius:16px;padding:12px 16px;margin-top:14px;font-weight:700;background:#fff3c4;color:#5c4300}.note.ok{background:#d8f1ea;color:#0d4f43}.note.bad{background:#fbdcd8;color:#8b1620}
 .note button{border:0;background:none;text-decoration:underline;font-weight:800;padding:8px 0;color:inherit}
@@ -78,7 +78,7 @@ dialog h2{font-size:23px;font-weight:900;color:var(--blue);line-height:1.4}
 <div id="app" hidden>
   <header><div class="in"><p>دولة ليبيا<b>وزارة الصحة</b></p><img src="logo.png" alt="المركز الوطني لمكافحة الأمراض – ليبيا"></div></header>
   <div class="top"><div class="in"><button id="muni" type="button"><b id="mname">اختر البلدية</b><span id="mchg">تغيير</span></button><p id="date"></p><p class="by">إعداد: د. محمد الجرنازي</p></div></div>
-  <nav><div class="in" role="tablist"><button id="t1" role="tab" aria-selected="true">إدخال اليوم</button><button id="t2" role="tab" aria-selected="false">تقاريري</button></div></nav>
+  <nav><div class="in" role="tablist"><button id="t1" role="tab" aria-selected="true">إدخال اليوم</button><button id="t2" role="tab" aria-selected="false">تقاريري</button><span id="link" class="link" role="status"></span></div></nav>
   <main class="in">
     <div id="note" class="note" role="status" hidden></div>
     <form id="form" autocomplete="off"></form>
@@ -90,9 +90,9 @@ dialog h2{font-size:23px;font-weight:900;color:var(--blue);line-height:1.4}
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt">اختر بلديتك</h2><input id="mq" type="search" placeholder="ابحث باسم البلدية" aria-label="ابحث باسم البلدية"><div id="mlist"></div></dialog>
 <dialog id="rev" aria-labelledby="rt"><h2 id="rt"></h2><p id="rd"></p><dl class="rv" id="rl"></dl><div class="two"><button class="btn" id="send" type="button">إرسال</button><button class="btn ghost" id="back" type="button">تعديل</button></div></dialog>
 
-<script src="firebase-config.js"></script>
-<script src="data.js"></script>
-<script src="sync.js"></script>
+<script src="firebase-config.js?v=4"></script>
+<script src="data.js?v=4"></script>
+<script src="sync.js?v=4"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -186,7 +186,7 @@ $('t1').addEventListener('click', () => { tab = 1; paint(); }); $('t2').addEvent
 
 const start = () => {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  load().then(() => { if (!muni) choose(); flush(); });
+  load().then(() => { if (!muni) choose(); return flush(); }).finally(() => Sync.watch('user', [$('link')]));
   const tick = () => { if (document.hidden) return; if (day !== today() && !$('rev').open) load(); Sync.all('reports').then(a => { if (a.some(r => !r.sent)) flush(); }); };
   addEventListener('online', flush); document.addEventListener('visibilitychange', tick); setInterval(tick, 45000);
   if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', () => paint());

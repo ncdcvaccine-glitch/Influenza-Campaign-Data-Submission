@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#1f4f8b">
-<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="base.css?v=4">
 <style>
 .w{width:100%;max-width:1280px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}
 aside img.lg{width:100%;background:#fff;border-radius:14px;padding:8px}#rep header p{font-weight:700;font-size:14px;line-height:1.35;color:var(--mute)}#rep header b{display:block;color:var(--red);font-size:17px;font-weight:800}
@@ -16,6 +16,7 @@ aside img.lg{width:100%;background:#fff;border-radius:14px;padding:8px}#rep head
 #dash{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start}
 aside{position:sticky;top:0;height:100vh;background:var(--blue);color:#fff;display:flex;flex-direction:column;gap:4px;padding:16px 14px 0;overflow:auto}
 aside p{font-weight:700;font-size:14px;line-height:1.4;text-align:center;margin:8px 0 10px}aside p b{display:block;font-size:20px;font-weight:900}
+aside .link{align-self:center;margin-bottom:8px}#login .link{justify-self:center}
 aside .by{margin:auto 0 0;padding:14px 0 16px;font-size:15px;font-weight:800;color:var(--sun)}#login .by{font-size:20px;font-weight:700;margin-top:6px}
 aside nav{display:grid;gap:3px}aside nav a,aside .sb{display:flex;align-items:center;gap:11px;min-height:42px;padding:4px 14px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;border:0;background:none;width:100%;text-align:start;font-size:15.5px}aside nav a:hover,aside .sb:hover{background:#ffffff1f}aside nav a[aria-current=true]{background:#fff;color:var(--blue);font-weight:900}
 aside svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}aside hr{border:0;border-top:1px solid #ffffff33;width:100%;margin:8px 0}
@@ -47,10 +48,20 @@ thead th{position:sticky;top:0;background:var(--deep);color:#fff;font-weight:700
 .nm{position:sticky;right:0;text-align:start;background:#fff;font-weight:800;color:var(--deep);z-index:1}thead .nm{background:var(--deep);color:#fff;z-index:3}tfoot td{position:sticky;bottom:0;background:var(--sky);font-weight:900;z-index:1}tfoot .nm{background:var(--sky);z-index:3}td.t{font-weight:900}
 .find{height:46px;border:2px solid #9fb4c8;border-radius:12px;padding:0 12px;width:min(280px,100%);font-size:16px}
 .miss{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.miss li{background:#fbdcd8;color:#7d1720;border-radius:10px;padding:5px 12px;font-weight:700}.miss .ok{background:#d8f1ea;color:#0d4f43}
-.rows td button{border:0;background:none;color:var(--red);font-weight:800;text-decoration:underline;min-height:40px}.gone td{color:var(--mute);text-decoration:line-through}.gone td:last-child{text-decoration:none}.dupe{background:#fff3c4;color:#5c4300;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-inline-start:6px}
+.rows td button{border:0;background:none;color:var(--red);font-weight:800;text-decoration:underline;min-height:40px}.dupe{background:#fff3c4;color:#5c4300;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-inline-start:6px}
 .tip{position:fixed;background:var(--deep);color:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:14px;pointer-events:none;z-index:9;line-height:1.5}
 .demo{background:var(--sun);color:var(--deep);font-weight:800;text-align:center;padding:8px 16px}.empty{padding:30px 0;font-weight:700;color:var(--mute)}
 footer{margin-top:20px;text-align:center;color:var(--mute);font-weight:700}
+#nums div[data-k]{cursor:pointer;border-radius:14px;padding:4px 10px;margin:-4px -10px;transition:background .15s}#nums div[data-k]:hover,#nums div[aria-pressed=true]{background:#ffffff1f}
+.inds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.inds button{border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px;text-align:start;transition:border-color .15s,transform .15s}.inds button:hover{border-color:var(--blue);transform:translateY(-2px)}.inds button[aria-pressed=true]{border-color:var(--red);background:#fff6f5}
+.inds svg{width:84px;height:84px;flex:none}.inds svg text{font:900 19px Cairo;fill:var(--deep)}.inds b{display:block;font-weight:800;color:var(--deep);line-height:1.4}.inds small{font-size:14px;font-weight:600;color:var(--mute);line-height:1.45;display:block}.inds circle{transition:stroke-dasharray .5s}
+.sw{display:flex;gap:4px}.sw button{border:0;background:var(--sky);color:var(--deep);border-radius:10px;min-height:40px;padding:0 14px;font-weight:800;font-size:15px}.sw button[aria-pressed=true]{background:var(--blue);color:#fff}
+#day rect[data-i]{cursor:pointer}#day rect[data-i]:hover{fill:#1f4f8b14}
+.cmp{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}.cmp label{flex:1 1 180px;font-size:14px;font-weight:700;color:var(--mute)}.cmp select{width:100%;height:46px;border:2px solid var(--c);border-radius:12px;background:#fff;font-weight:800;padding:0 10px;font-size:16px;color:var(--ink)}
+.cr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 16px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.cr>span{font-weight:700;line-height:1.45}.cr>span small{display:block;color:var(--mute);font-weight:600;font-size:14px}.cr p{display:flex;align-items:center;gap:8px;font-weight:800;line-height:1.35;font-size:15px}.cr i{height:12px;border-radius:4px 0 0 4px;min-width:2px;flex:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.tools .btn{min-height:42px;font-size:15px;padding:4px 18px}.tools .del{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.rows input{width:22px;height:22px;accent-color:var(--red)}.rows td button.u{color:var(--blue)}#dw{width:100%;height:50px;border:2px solid var(--red);border-radius:12px;padding:0 14px;margin-bottom:14px;font-size:18px}
+@media(max-width:1000px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}.cr{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.inds{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){#dash{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}aside .lg{max-width:230px}aside nav,aside hr{display:none}aside .by{grid-column:1/-1;margin:0;padding:4px 0}main{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:first-child{grid-column:1/-1}.flt{position:static;border-radius:18px}.flt label{flex-basis:140px}#login{grid-template-columns:minmax(0,1fr);align-content:center;gap:16px}#login .l img{width:170px}}
 @media(max-width:600px){.hero{padding:16px 18px}.hero::after{width:104px;height:113px;left:10px;bottom:auto;top:84px}.camp{font-size:14px}}
 /* التقرير المطبوع */
@@ -63,18 +74,22 @@ footer{margin-top:20px;text-align:center;color:var(--mute);font-weight:700}
 </style>
 </head>
 <body>
-<div id="login"><div class="l"><img src="family.svg" alt=""><b>احمِ نفسك <em>وعائلتك</em></b><p class="by">إعداد: د. محمد الجرنازي</p></div><form id="lf"><img src="logo.png" alt="المركز الوطني لمكافحة الأمراض – ليبيا"><h1>إدارة إحصائية التطعيم</h1><label for="pin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required><p id="lerr" role="alert"></p><button class="btn" id="lgo">دخول</button></form><div class="wave"></div></div>
+<div id="login"><div class="l"><img src="family.svg" alt=""><b>احمِ نفسك <em>وعائلتك</em></b><p class="by">إعداد: د. محمد الجرنازي</p></div><form id="lf"><img src="logo.png" alt="المركز الوطني لمكافحة الأمراض – ليبيا"><h1>إدارة إحصائية التطعيم</h1><span class="link" id="lk1" role="status"></span><label for="pin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required><p id="lerr" role="alert"></p><button class="btn" id="lgo">دخول</button></form><div class="wave"></div></div>
 
 <div id="dash" hidden>
   <aside>
-    <img class="lg" src="logo.png" alt="المركز الوطني لمكافحة الأمراض – ليبيا"><p>إدارة<b>إحصائية التطعيم</b></p>
+    <img class="lg" src="logo.png" alt="المركز الوطني لمكافحة الأمراض – ليبيا"><p>إدارة<b>إحصائية التطعيم</b></p><span class="link" id="lk2" role="status"></span>
     <nav id="nav" aria-label="أقسام المنصة">
       <a href="#over" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>نظرة عامة</a>
+      <a href="#s-ind"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.500A9 9 0 0 1 20.500 8H16z"/></svg>المؤشرات</a>
       <a href="#s-tops"><svg viewBox="0 0 24 24"><path d="M12 21c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>البلديات</a>
       <a href="#s-miss"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 17v.1M12 3l10 18H2z"/></svg>لم ترسل</a>
       <a href="#s-table"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M3 15h18M10 5v14"/></svg>الجدول الكامل</a>
+      <a href="#s-cmp"><svg viewBox="0 0 24 24"><path d="M7 20V9M12 20V4M17 20v-8M3 20h18"/></svg>مقارنة بلديتين</a>
       <a href="#s-rows"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>التقارير الواردة</a>
     </nav><hr>
+    <button class="sb" id="xl2" type="button"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12l6 6M15 12l-6 6"/></svg>تصدير Excel</button>
+    <button class="sb" id="pdf2" type="button"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM12 11v7M9 15l3 3 3-3"/></svg>تصدير PDF</button>
     <button class="sb" id="inst" type="button" hidden><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 8v5M9.500 11l2.500 2.500 2.500-2.500"/></svg>تثبيت على الجهاز</button>
     <button class="sb" id="ref" type="button"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg>تحديث البيانات</button>
     <button class="sb" id="out" type="button"><svg viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/></svg>خروج</button>
@@ -93,36 +108,43 @@ footer{margin-top:20px;text-align:center;color:var(--mute);font-weight:700}
     <label class="d" for="f1">من<input type="date" id="f1"></label><label class="d" for="f2">إلى<input type="date" id="f2"></label>
   </div>
   <main>
-    <section><h2>التطعيمات يومًا بيوم</h2><p class="sub" id="dsub"></p><svg id="day" role="img" aria-label="عدد التطعيمات في كل يوم"></svg></section>
+    <section class="full" id="s-ind"><h2>مؤشرات تفاعلية</h2><p class="sub">اضغط أي مؤشر لتتغير الرسوم والجداول حسبه</p><div class="inds" id="inds"></div></section>
+    <section><div class="bar"><h2>التطعيمات يومًا بيوم</h2><div class="sw" id="mode"><button type="button" data-v="0">يومي</button><button type="button" data-v="1">تراكمي</button></div></div><p class="sub" id="dsub"></p><svg id="day" role="img" aria-label="عدد التطعيمات في كل يوم"></svg></section>
     <section><h2>حسب الفئة</h2><p class="sub">اضغط فئة لعرضها وحدها</p><div id="cats"></div></section>
     <section id="s-tops"><h2 id="mh">أعلى البلديات</h2><p class="sub">اضغط بلدية لعرض تفاصيلها</p><div id="tops"></div><button class="more" id="more" type="button"></button></section>
     <section id="s-miss"><h2 id="covh"></h2><p class="sub" id="covs"></p><ul class="miss" id="miss"></ul></section>
     <section class="full" id="s-table"><div class="bar"><h2>جدول البلديات والفئات</h2><input class="find" id="tq" type="search" placeholder="ابحث عن بلدية" aria-label="ابحث عن بلدية"></div><div class="sc"><table id="tb"></table></div></section>
-    <section class="full" id="s-rows"><h2>آخر التقارير الواردة</h2><p class="sub">الحذف يخرج التقرير من الإحصائية، ويمكن استعادته.</p><div class="sc" style="max-height:420px"><table class="rows" id="rows"></table></div></section>
+    <section class="full" id="s-cmp"><h2>مقارنة بلديتين</h2><p class="sub">حسب الفترة المختارة في الأعلى</p><div class="cmp"><label for="ca">البلدية الأولى<select id="ca" style="--c:#1f4f8b"></select></label><label for="cb">البلدية الثانية<select id="cb" style="--c:#c92a35"></select></label></div><div id="cmp"></div></section>
+    <section class="full" id="s-rows"><div class="bar"><h2 id="rh"></h2><div class="sw" id="view"><button type="button" data-v="0">الواردة</button><button type="button" data-v="1" id="tb1"></button></div></div><p class="sub" id="rsub"></p>
+      <div class="tools"><button class="btn" id="bsel" type="button"></button><button class="btn del" id="ball" type="button"></button><button class="btn alt" id="bback" type="button"></button></div><div class="sc" style="max-height:420px"><table class="rows" id="rows"></table></div></section>
   </main>
   <footer>المركز الوطني لمكافحة الأمراض – ليبيا<br>إعداد: د. محمد الجرنازي</footer>
   </div>
 </div>
 <div class="tip" id="tip" hidden></div>
-<dialog id="dlg"><h2 id="dt"></h2><p id="dp" style="margin:8px 0 16px"></p><div class="acts"><button class="btn" id="dy">حذف من الإحصائية</button><button class="btn ghost" id="dn">إلغاء</button></div></dialog>
+<dialog id="dlg"><h2 id="dt"></h2><p id="dp" style="margin:8px 0 16px"></p><label for="dw" id="dwl">للتأكيد اكتب: مسح<input id="dw" autocomplete="off"></label><div class="acts"><button class="btn" id="dy"></button><button class="btn ghost" id="dn">إلغاء</button></div></dialog>
 <div id="rep"></div>
 
-<script src="firebase-config.js"></script>
-<script src="data.js"></script>
-<script src="sync.js"></script>
+<script src="firebase-config.js?v=4"></script>
+<script src="data.js?v=4"></script>
+<script src="sync.js?v=4"></script>
 <script>
 {
 const $ = i => document.getElementById(i), DEMO = new URLSearchParams(location.search).has('demo');
 const NM = MUNIS.filter(m => m[0] !== TEAM).length, sum = a => a.reduce((x, y) => x + y, 0), zero = () => CATS.map(() => 0);
 const cname = i => CATS[i][0] + (CATS[i][1] ? '، ' + CATS[i][1] : '');
-const S = { rows: [], m: 0, c: -1, p: 'all', a: '', b: '', sort: 't', dir: -1, all: false };
+const S = { rows: [], m: 0, c: -1, p: 'all', a: '', b: '', sort: 't', dir: -1, all: false, cum: 0, trash: false, sel: new Set(), ca: 0, cb: 0 };
+// مجموعات تجمع أكثر من فئة: 8 كل الأطفال، 9 كل أصحاب الأمراض المزمنة
+const GROUPS = { 8: ['الأطفال من كل الفئات', [3, 4, 6]], 9: ['أصحاب الأمراض المزمنة', [5, 6]] };
+const picked = () => S.c < 0 ? CATS.map((_, i) => i) : GROUPS[S.c] ? GROUPS[S.c][1] : [S.c];
 const sorted = [...MUNIS].sort((a, b) => a[1].replace(/^ال/, '').localeCompare(b[1].replace(/^ال/, ''), 'ar'));
 $('fm').innerHTML = '<option value="0">ليبيا، كل البلديات</option>' + sorted.map(m => `<option value="${m[0]}">${esc(m[1])}</option>`).join('');
-$('fc').innerHTML = '<option value="-1">كل الفئات</option>' + CATS.map((c, i) => `<option value="${i}">${cname(i)}</option>`).join('');
+$('fc').innerHTML = '<option value="-1">كل الفئات</option>' + CATS.map((c, i) => `<option value="${i}">${cname(i)}</option>`).join('') + Object.entries(GROUPS).map(([k, g]) => `<option value="${k}">${g[0]}</option>`).join('');
+$('ca').innerHTML = $('cb').innerHTML = sorted.map(m => `<option value="${m[0]}">${esc(m[1])}</option>`).join('');
 
 /* ---------- الحساب ---------- */
 const live = () => S.rows.filter(r => !r.deleted);
-const val = r => S.c < 0 ? r.total : r.n[S.c];
+const val = r => S.c < 0 ? r.total : sum(picked().map(i => r.n[i]));
 const range = () => {
   const t = today(), ds = live().map(r => r.date).sort(), first = ds[0] || t, last = ds[ds.length - 1] > t ? ds[ds.length - 1] : t;
   if (S.p === 'today') return [t, t]; if (S.p === 'yest') return [addDays(t, -1), addDays(t, -1)]; if (S.p === 'week') return [addDays(t, -6), t];
@@ -138,14 +160,15 @@ const calc = () => {
   const munis = [...mu.values()].sort((p, q) => q.v - p.v || q.t - p.t), sent = new Set(live().filter(r => r.date === b).map(r => r.muni));
   return { a, b, rows, days, cats, total, munis, active, today: of(t), yest: of(y), sent, avg: active ? Math.round(total / active) : 0, best: days.reduce((p, q) => q.v > p.v ? q : p, days[0]), reporting: munis.filter(m => m.id !== TEAM).length };
 };
-const title = () => (S.m ? (S.m === TEAM ? '' : 'بلدية ') + muniName(S.m) : 'ليبيا') + (S.c >= 0 ? '، ' + CATS[S.c][0] : '');
+const title = () => (S.m ? (S.m === TEAM ? '' : 'بلدية ') + muniName(S.m) : 'ليبيا') + (S.c >= 0 ? '، ' + (GROUPS[S.c] || CATS[S.c])[0] : '');
 const period = D => D.a === D.b ? longDate(D.a) : 'من ' + shortDate(D.a) + ' إلى ' + longDate(D.b).split(' ').slice(1).join(' ');
-const kpis = D => [['إجمالي التطعيمات', fmt(D.total)], ['تطعيمات اليوم', fmt(D.today) + (D.yest ? ` <small>أمس ${fmt(D.yest)}</small>` : '')],
-  S.m ? ['أيام الإبلاغ', fmt(D.active) + ` <small>من ${D.days.length}</small>`] : ['بلديات أرسلت', fmt(D.reporting) + ` <small>من ${NM}</small>`], ['متوسط يوم العمل', fmt(D.avg)], ['عدد الفئات', S.c < 0 ? CATS.length : 1]].map(k => `<div><dt>${k[0]}</dt><dd>${k[1]}</dd></div>`).join('');
+const kpis = D => [['إجمالي التطعيمات', fmt(D.total), 'all'], ['تطعيمات اليوم', fmt(D.today) + (D.yest ? ` <small>أمس ${fmt(D.yest)}</small>` : ''), 'today'],
+  S.m ? ['أيام الإبلاغ', fmt(D.active) + ` <small>من ${D.days.length}</small>`] : ['بلديات أرسلت', fmt(D.reporting) + ` <small>من ${NM}</small>`, 'miss'], ['متوسط يوم العمل', fmt(D.avg)], ['عدد الفئات', picked().length, 'cats']].map(k => `<div${k[2] ? ` data-k="${k[2]}" role="button" tabindex="0"` : ''}><dt>${k[0]}</dt><dd>${k[1]}</dd></div>`).join('');
 
 /* ---------- الرسم ---------- */
 const nice = m => { if (m <= 4) return 4; const p = 10 ** Math.floor(Math.log10(m)), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 8 ? 8 : 10) * p; };
-const chart = (D, W, H) => {
+const chart = (D0, W, H, cum) => {
+  let run = 0; const D = cum ? { ...D0, days: D0.days.map(x => ({ ...x, v: run += x.v })) } : D0; if (cum) D.best = D.days[D.days.length - 1];
   const top = 24, bot = H - 30, L = 8, R = W - 58, max = nice(Math.max(...D.days.map(x => x.v), 1)), n = D.days.length, st = (R - L) / n, bw = Math.max(1.5, Math.min(46, st - 2)), y = v => bot - (bot - top) * v / max;
   let s = ''; for (let i = 0; i <= 4; i++) { const v = max * i / 4; s += `<path d="M${L} ${y(v)}H${R}" stroke="${i ? '#dfe8ef' : '#8fa3b6'}"/><text x="${R + 8}" y="${y(v) + 4}" fill="#53657c" direction="ltr">${fmt(v)}</text>`; }
   const every = Math.ceil(66 / st), big = D.best && D.best.v;
@@ -157,28 +180,50 @@ const chart = (D, W, H) => {
   return s;
 };
 const bar = (name, v, max, all, on, at) => `<${at ? 'button type="button" ' + at : 'div'} class="b${on ? ' on' : ''}"><span>${name}</span><strong>${fmt(v)}<small>${all ? (v / all * 100).toFixed(1) : 0}%</small></strong><i style="width:${max ? Math.max(.4, v / max * 100) : .4}%"></i></${at ? 'button' : 'div'}>`;
-const cbars = (D, click) => { const x = Math.max(...D.cats, 1), a = sum(D.cats); return D.cats.map((v, i) => bar(CATS[i][0] + (CATS[i][1] ? ` <small>${CATS[i][1]}</small>` : ''), v, x, a, S.c === i, click ? `data-c="${i}"` : '')).join(''); };
+const cbars = (D, click) => { const x = Math.max(...D.cats, 1), a = sum(D.cats); return D.cats.map((v, i) => bar(CATS[i][0] + (CATS[i][1] ? ` <small>${CATS[i][1]}</small>` : ''), v, x, a, S.c >= 0 && picked().includes(i), click ? `data-c="${i}"` : '')).join(''); };
 let D = null;
-const drawDay = () => { const el = $('day'), W = el.clientWidth; if (!W || !D) return; const H = el.clientHeight; el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = chart(D, W, H); };
+const drawDay = () => { const el = $('day'), W = el.clientWidth; if (!W || !D) return; const H = el.clientHeight; el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = chart(D, W, H, S.cum); };
 const table = () => {
   const q = norm($('tq').value), k = S.sort, get = m => k === 'name' ? m.name : k === 'days' ? m.days.size : k === 't' ? m.t : m.n[k];
   const l = D.munis.filter(m => (!S.m || m.id === S.m) && norm(m.name).includes(q)).sort((a, b) => (k === 'name' ? a.name.localeCompare(b.name, 'ar') : get(a) - get(b)) * S.dir), mx = CATS.map((_, i) => Math.max(1, ...l.map(m => m.n[i])));
   const th = (key, t, c = '') => `<th class="${c}" aria-sort="${String(S.sort) === String(key) ? (S.dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" data-s="${key}">${t}</button></th>`;
   $('tb').innerHTML = '<thead><tr>' + th('name', 'البلدية', 'nm') + CATS.map((c, i) => th(i, cname(i))).join('') + th('t', 'المجموع') + th('days', 'أيام الإبلاغ') + '</tr></thead><tbody>' + (l.map(m => `<tr><td class="nm">${esc(m.name)}</td>` + m.n.map((v, i) => `<td style="background:rgba(31,79,139,${(v / mx[i] * .32).toFixed(3)})">${fmt(v)}</td>`).join('') + `<td class="t">${fmt(m.t)}</td><td>${m.days.size}</td></tr>`).join('') || '<tr><td class="nm">لا توجد بيانات</td></tr>') + '</tbody><tfoot><tr><td class="nm">المجموع</td>' + CATS.map((_, i) => `<td>${fmt(sum(l.map(m => m.n[i])))}</td>`).join('') + `<td>${fmt(sum(l.map(m => m.t)))}</td><td></td></tr></tfoot>`;
 };
+const ring = (p, col, txt) => { const L = 2 * Math.PI * 34, q = Math.max(0, Math.min(1, p)); return `<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="#e3ebf2" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${q * L} ${L}" transform="rotate(-90 42 42)" ${q ? '' : 'opacity="0"'}/><text x="42" y="49" text-anchor="middle" direction="ltr">${txt}</text></svg>`; };
+const inds = () => {
+  const all = sum(D.cats), pc = v => all ? v / all : 0, kids = sum(GROUPS[8][1].map(i => D.cats[i])), ill = sum(GROUPS[9][1].map(i => D.cats[i])), n = Math.round((asDate(D.b) - asDate(D.a)) / 864e5) + 1;
+  const pa = addDays(D.a, -n), pb = addDays(D.a, -1), prev = sum(live().filter(r => r.date >= pa && r.date <= pb && (!S.m || r.muni === S.m)).map(val)), ch = prev ? (D.total - prev) / prev : null, sent = [...D.sent].filter(x => x !== TEAM).length;
+  const P = v => Math.round(v * 100) + '%';
+  $('inds').innerHTML = [['miss', ring(sent / NM, '#1f8d8a', P(sent / NM)), 'نسبة الإبلاغ', sent + ' بلدية من ' + NM + ' يوم ' + shortDate(D.b), 0], ['c8', ring(pc(kids), '#1f4f8b', P(pc(kids))), 'الأطفال', fmt(kids) + ' من ' + fmt(all), S.c === 8], ['c9', ring(pc(ill), '#c92a35', P(pc(ill))), 'أصحاب الأمراض المزمنة', fmt(ill) + ' من ' + fmt(all), S.c === 9],
+    ['week', ring(ch === null ? 0 : Math.min(1, Math.abs(ch)), ch !== null && ch < 0 ? '#c92a35' : '#1f8d8a', ch === null ? '–' : (ch > 0 ? '+' : '') + P(ch)), 'التغير عن الفترة السابقة', ch === null ? 'لا توجد فترة سابقة للمقارنة. اضغط لعرض آخر 7 أيام' : 'السابقة ' + fmt(prev) + '، الحالية ' + fmt(D.total), S.p === 'week']].map(x => `<button type="button" data-i="${x[0]}" aria-pressed="${!!x[4]}">${x[1]}<span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('');
+};
+const compare = () => {
+  const top = D.munis.filter(m => m.id !== TEAM); if (!S.ca) S.ca = (top[0] || { id: sorted[0][0] }).id; if (!S.cb) S.cb = (top.find(m => m.id !== S.ca) || { id: sorted.find(m => m[0] !== S.ca)[0] }).id; $('ca').value = S.ca; $('cb').value = S.cb;
+  const g = id => (D.munis.find(m => m.id === id) || { n: zero(), t: 0 }), A = g(S.ca), B = g(S.cb), mx = Math.max(1, ...A.n, ...B.n), line = (v, col, m, nm) => `<p title="${esc(nm)}"><i style="width:${Math.max(.3, v / m * 84)}%;background:${col}"></i>${fmt(v)}</p>`, na = muniName(S.ca), nb = muniName(S.cb);
+  $('cmp').innerHTML = CATS.map((c, i) => `<div class="cr"><span>${c[0]}${c[1] ? `<small>${c[1]}</small>` : ''}</span><div>${line(A.n[i], '#1f4f8b', mx, na)}${line(B.n[i], '#c92a35', mx, nb)}</div></div>`).join('') + `<div class="cr"><span>المجموع<small>${esc(na)} بالأزرق، ${esc(nb)} بالأحمر</small></span><div>${line(A.t, '#1f4f8b', Math.max(1, A.t, B.t), na)}${line(B.t, '#c92a35', Math.max(1, A.t, B.t), nb)}</div></div>`;
+};
+const scope = () => S.rows.filter(r => r.date >= D.a && r.date <= D.b && (!S.m || r.muni === S.m));
+const inbox = () => {
+  const seen = {}; live().forEach(r => { const k = r.date + '_' + r.muni; seen[k] = (seen[k] || 0) + 1; });
+  const L = scope(), bin = L.filter(r => r.deleted).length, lg = L.filter(r => r.deleted === S.trash).sort((a, b) => b.at.localeCompare(a.at)), when = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Tripoli', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const ids = new Set(lg.map(r => r.id)); for (const i of S.sel) if (!ids.has(i)) S.sel.delete(i);
+  $('rh').textContent = S.trash ? 'سلة المحذوفات' : 'التقارير الواردة'; $('rsub').textContent = S.trash ? 'لا تدخل في الإحصائية. استعدها، أو احذفها نهائيًا من قاعدة البيانات.' : 'المسح ينقل التقارير إلى سلة المحذوفات ويخرجها من الإحصائية.'; $('tb1').textContent = 'المحذوفة (' + bin + ')';
+  document.querySelectorAll('#view button').forEach(b => b.setAttribute('aria-pressed', !!+b.dataset.v === S.trash));
+  $('bsel').textContent = (S.trash ? 'حذف المحدد نهائيًا' : 'مسح المحدد') + ' (' + S.sel.size + ')'; $('bsel').disabled = !S.sel.size;
+  $('ball').textContent = (S.trash ? 'إفراغ السلة' : 'مسح كل المعروض') + ' (' + lg.length + ')'; $('ball').disabled = !lg.length; $('bback').hidden = !S.trash; $('bback').textContent = 'استعادة المحدد'; $('bback').disabled = !S.sel.size;
+  $('rows').innerHTML = `<thead><tr><th><input type="checkbox" id="ck" aria-label="تحديد الكل" ${lg.length && S.sel.size === lg.length ? 'checked' : ''}></th><th class="nm" style="right:auto">البلدية</th><th>تاريخ التقرير</th><th>المجموع</th><th>وقت الوصول</th><th></th></tr></thead><tbody>` + (lg.slice(0, 300).map(r => `<tr><td><input type="checkbox" data-x="${esc(r.id)}" aria-label="تحديد تقرير ${esc(muniName(r.muni))}" ${S.sel.has(r.id) ? 'checked' : ''}></td><td class="nm" style="position:static">${esc(muniName(r.muni))}${!r.deleted && seen[r.date + '_' + r.muni] > 1 ? '<span class="dupe">أكثر من هاتف</span>' : ''}</td><td>${longDate(r.date)}</td><td class="t">${fmt(r.total)}</td><td dir="ltr">${when.format(new Date(r.at))}</td><td><button type="button" class="${r.deleted ? 'u' : ''}" data-id="${esc(r.id)}">${r.deleted ? 'استعادة' : 'مسح'}</button></td></tr>`).join('') || `<tr><td></td><td class="nm" style="position:static">${S.trash ? 'السلة فارغة' : 'لا توجد تقارير في هذه الفترة'}</td></tr>`) + '</tbody>';
+};
 const draw = () => {
   D = calc();
   $('ttl').textContent = 'تطعيمات الإنفلونزا في ' + title(); $('per').textContent = period(D); $('nums').innerHTML = kpis(D);
   document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === S.p)); $('f1').value = D.a; $('f2').value = D.b; $('fm').value = S.m; $('fc').value = S.c;
-  $('dsub').textContent = D.total ? 'أعلى يوم: ' + longDate(D.best.d) + ' بعدد ' + fmt(D.best.v) : 'لا توجد تطعيمات مسجلة في هذه الفترة'; drawDay();
+  $('dsub').textContent = D.total ? 'أعلى يوم: ' + longDate(D.best.d) + ' بعدد ' + fmt(D.best.v) : 'لا توجد تطعيمات مسجلة في هذه الفترة'; drawDay(); inds(); compare(); document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === S.cum));
   $('cats').innerHTML = cbars(D, true);
   const l = D.munis.filter(m => m.v), mx = l.length ? l[0].v : 1, all = sum(l.map(m => m.v)); let show = S.all ? l : l.slice(0, 10); if (S.m && !show.some(m => m.id === S.m)) show = show.concat(l.filter(m => m.id === S.m));
   $('mh').textContent = S.all ? 'كل البلديات' : 'أعلى البلديات'; $('tops').innerHTML = show.map(m => bar(`${l.indexOf(m) + 1}. ${esc(m.name)}`, m.v, mx, all, S.m === m.id, `data-m="${m.id}"`)).join('') || '<p class="empty">لم تصل تقارير في هذه الفترة.</p>'; $('more').hidden = l.length <= 10; $('more').textContent = S.all ? 'عرض أعلى 10 فقط' : 'عرض كل البلديات (' + l.length + ')';
   const miss = sorted.filter(m => m[0] !== TEAM && !D.sent.has(m[0]) && (!S.m || m[0] === S.m)); $('covh').textContent = S.m ? 'إبلاغ البلدية' : 'بلديات لم ترسل تقريرها'; $('covs').textContent = longDate(D.b) + (S.m ? '' : ': أرسلت ' + (NM - miss.length) + ' بلدية من ' + NM); $('miss').innerHTML = miss.length ? miss.map(m => `<li>${esc(m[1])}${S.m ? ': لم ترسل تقريرها' : ''}</li>`).join('') : `<li class="ok">${S.m ? 'أرسلت تقريرها' : 'كل البلديات أرسلت تقاريرها'}</li>`;
   table();
-  const seen = {}; live().forEach(r => { const k = r.date + '_' + r.muni; seen[k] = (seen[k] || 0) + 1; });
-  const lg = S.rows.filter(r => r.date >= D.a && r.date <= D.b && (!S.m || r.muni === S.m)).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 300), when = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Tripoli', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-  $('rows').innerHTML = '<thead><tr><th class="nm">البلدية</th><th>تاريخ التقرير</th><th>المجموع</th><th>وقت الوصول</th><th></th></tr></thead><tbody>' + lg.map(r => `<tr class="${r.deleted ? 'gone' : ''}"><td class="nm">${esc(muniName(r.muni))}${!r.deleted && seen[r.date + '_' + r.muni] > 1 ? '<span class="dupe">أكثر من هاتف</span>' : ''}</td><td>${longDate(r.date)}</td><td class="t">${fmt(r.total)}</td><td dir="ltr">${when.format(new Date(r.at))}</td><td><button type="button" data-id="${esc(r.id)}">${r.deleted ? 'استعادة' : 'حذف'}</button></td></tr>`).join('') + '</tbody>';
+  inbox();
 };
 
 /* ---------- الأزرار ---------- */
@@ -187,14 +232,38 @@ $('seg').onclick = e => { const p = e.target.dataset.p; if (p) { S.p = p; S.a = 
 const custom = () => { if (!$('f1').value || !$('f2').value) return; S.p = 'x'; S.a = $('f1').value; S.b = $('f2').value; draw(); }; $('f1').onchange = $('f2').onchange = custom;
 $('cats').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { S.c = S.c === +b.dataset.c ? -1 : +b.dataset.c; draw(); } };
 $('tops').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { S.m = S.m === +b.dataset.m ? 0 : +b.dataset.m; draw(); } };
+const hop = id => $(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+const kpi = k => { if (k === 'all') { S.p = 'all'; S.c = -1; S.m = 0; S.a = S.b = ''; draw(); } else if (k === 'today') { S.p = S.p === 'today' ? 'all' : 'today'; draw(); } else if (k === 'miss') hop('s-miss'); else if (k === 'cats') hop('cats'); };
+$('nums').onclick = e => { const b = e.target.closest('[data-k]'); if (b) kpi(b.dataset.k); }; $('nums').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.k) { e.preventDefault(); kpi(e.target.dataset.k); } };
+$('inds').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const k = b.dataset.i; if (k === 'miss') return hop('s-miss'); if (k === 'week') S.p = S.p === 'week' ? 'all' : 'week'; else { const c = +k.slice(1); S.c = S.c === c ? -1 : c; } draw(); };
+$('mode').onclick = e => { if (e.target.dataset.v) { S.cum = +e.target.dataset.v; draw(); } };
+$('day').onclick = e => { const i = e.target.dataset && e.target.dataset.i; if (i === undefined) return; $('tip').hidden = true; if (D.a === D.b) S.p = 'all'; else { S.p = 'x'; S.a = S.b = D.days[i].d; } draw(); };
+$('ca').onchange = e => { S.ca = +e.target.value; compare(); }; $('cb').onchange = e => { S.cb = +e.target.value; compare(); };
 $('more').onclick = () => { S.all = !S.all; draw(); }; $('tq').oninput = table;
 $('tb').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const k = /^\d$/.test(b.dataset.s) ? +b.dataset.s : b.dataset.s; if (S.sort === k) S.dir *= -1; else { S.sort = k; S.dir = k === 'name' ? 1 : -1; } table(); };
 $('day').onpointermove = e => { const i = e.target.dataset && e.target.dataset.i; if (i === undefined) { $('tip').hidden = true; return; } const x = D.days[i]; $('tip').textContent = longDate(x.d) + ': ' + fmt(x.v); $('tip').hidden = false; $('tip').style.left = Math.min(innerWidth - $('tip').offsetWidth - 8, Math.max(8, e.clientX - $('tip').offsetWidth / 2)) + 'px'; $('tip').style.top = e.clientY - 52 + 'px'; };
 $('day').onpointerleave = () => { $('tip').hidden = true; };
-let sel = null;
-const setMark = async (id, del) => { try { if (!DEMO) await Sync.mark(id, del); const r = S.rows.find(x => x.id === id); if (r) r.deleted = del; draw(); if (!DEMO) refresh(); } catch { $('stat').textContent = 'تعذّر تنفيذ العملية. تأكد من الإنترنت وحاول مرة أخرى.'; } };
-$('rows').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; const r = S.rows.find(x => x.id === b.dataset.id); if (r.deleted) return setMark(r.id, false); sel = r; $('dt').textContent = 'حذف تقرير ' + muniName(r.muni) + '؟'; $('dp').textContent = longDate(r.date) + '، المجموع ' + fmt(r.total) + '. يمكنك استعادته لاحقًا.'; $('dlg').showModal(); };
-$('dn').onclick = () => $('dlg').close(); $('dy').onclick = () => { $('dlg').close(); setMark(sel.id, true); };
+// المسح والاستعادة
+let job = null;
+const act = async (kind, ids) => {
+  document.querySelectorAll('.tools .btn').forEach(b => { b.disabled = true; }); $('rsub').textContent = 'جارٍ التنفيذ…'; const set = new Set(ids); let bad = '';
+  try {
+    if (!DEMO) await (kind === 'purge' ? Sync.purge(ids) : Sync.markMany(ids, kind === 'del'));
+    if (kind === 'purge') S.rows = S.rows.filter(r => !set.has(r.id)); else S.rows.forEach(r => { if (set.has(r.id)) r.deleted = kind === 'del'; });
+    S.sel.clear();
+  } catch (e) { bad = e.status === 403 ? (kind === 'purge' ? 'لم يسمح Firebase بالحذف النهائي. انشر القواعد المحدّثة أولًا.' : 'انتهت صلاحية الدخول. اضغط خروج وادخل مرة أخرى.') : 'لم تكتمل العملية. تأكد من الإنترنت وحاول مرة أخرى.'; if (!DEMO) S.rows = await Sync.all('cache').catch(() => S.rows); }
+  draw(); if (bad) $('rsub').textContent = bad; else if (!DEMO) refresh();
+};
+const confirmJob = (kind, ids, what) => { job = [kind, ids]; const big = kind === 'purge' || ids.length > 1, n = fmt(sum(S.rows.filter(r => ids.includes(r.id)).map(r => r.total)));
+  $('dt').textContent = (kind === 'purge' ? 'حذف نهائي: ' : 'مسح ') + what + '؟'; $('dp').textContent = 'مجموعها ' + n + ' تطعيمًا. ' + (kind === 'purge' ? 'ستُحذف من قاعدة البيانات ولا يمكن استعادتها. صدّر Excel أولًا إذا أردت نسخة.' : 'ستخرج من الإحصائية وتنتقل إلى سلة المحذوفات، ويمكن استعادتها.');
+  $('dwl').hidden = !big; $('dw').value = ''; $('dy').textContent = kind === 'purge' ? 'حذف نهائي' : 'مسح'; $('dy').disabled = big; $('dlg').showModal(); };
+const many = n => n === 1 ? 'تقرير واحد' : n === 2 ? 'تقريرين' : n + (n <= 10 ? ' تقارير' : ' تقريرًا');
+$('dw').oninput = () => { $('dy').disabled = $('dw').value.trim() !== 'مسح'; };
+$('dn').onclick = () => $('dlg').close(); $('dy').onclick = () => { $('dlg').close(); act(...job); };
+$('view').onclick = e => { if (e.target.dataset.v) { S.trash = !!+e.target.dataset.v; S.sel.clear(); inbox(); } };
+$('rows').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; const r = S.rows.find(x => x.id === b.dataset.id); if (r.deleted) act('back', [r.id]); else confirmJob('del', [r.id], 'تقرير ' + muniName(r.muni) + ' ليوم ' + longDate(r.date)); };
+$('rows').onchange = e => { const box = e.target; if (box.id === 'ck') { S.sel = new Set(box.checked ? scope().filter(r => r.deleted === S.trash).map(r => r.id) : []); } else if (box.checked) S.sel.add(box.dataset.x); else S.sel.delete(box.dataset.x); inbox(); };
+$('bsel').onclick = () => confirmJob(S.trash ? 'purge' : 'del', [...S.sel], many(S.sel.size)); $('ball').onclick = () => { const ids = scope().filter(r => r.deleted === S.trash).map(r => r.id); confirmJob(S.trash ? 'purge' : 'del', ids, many(ids.length)); }; $('bback').onclick = () => act('back', [...S.sel]);
 
 /* ---------- Excel ---------- */
 const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
@@ -213,12 +282,16 @@ const book = () => {
   };
   const totalRow = (ws, n, cols, from) => { const r = 5 + n; ws.getCell(r, 1).value = 'المجموع'; for (let i = from; i <= cols; i++) ws.getCell(r, i).value = n ? { formula: `SUM(${col(i)}5:${col(i)}${r - 1})` } : 0; for (let i = 1; i <= cols; i++) { const c = ws.getCell(r, i); c.font = { bold: true, size: 12 }; c.fill = fill('FFFFE68A'); c.border = border; c.alignment = { horizontal: i > 1 ? 'center' : 'right' }; c.numFmt = '#,##0'; } };
   const full = CATS.map(c => c[2]), by = new Map(D.munis.map(m => [m.id, m])), ids = S.m ? MUNIS.filter(m => m[0] === S.m) : MUNIS, extra = S.m ? [] : D.munis.filter(m => !MUNIS.some(x => x[0] === m.id)).map(m => [m.id, m.name]);
-  const cx = S.c < 0 ? CATS.map((_, i) => i) : [S.c], hd = cx.map(i => full[i]), one = S.c >= 0;
-  const line = (label, n, k) => [label, ...cx.map(i => n[i]), ...(one ? [] : [{ formula: `SUM(B${5 + k}:I${5 + k})`, result: sum(n) }])];
+  const cx = picked(), hd = cx.map(i => full[i]), one = cx.length === 1;
+  const line = (label, n, k) => [label, ...cx.map(i => n[i]), ...(one ? [] : [{ formula: `SUM(B${5 + k}:${col(cx.length + 1)}${5 + k})`, result: sum(cx.map(i => n[i])) }])];
   const list = ids.concat(extra), A = list.map((m, k) => line(m[1], (by.get(m[0]) || { n: zero() }).n, k)), h = one ? hd : [...hd, 'المجموع'];
+  // ورقة المؤشرات
+  const all = sum(D.cats) || 1, days = D.active, info = [['إجمالي التطعيمات', D.total], ['بلديات أرسلت تقارير', D.reporting], ['عدد البلديات', NM], ['أيام فيها تطعيم', days], ['متوسط يوم العمل', D.avg], ['أعلى يوم', D.total ? D.best.d + ' (' + fmt(D.best.v) + ')' : '-']];
+  const wi = sheet('المؤشرات', ['المؤشر', 'القيمة', 'النسبة'], info.map(x => [x[0], x[1], '']), 'مؤشرات التطعيم ضد الإنفلونزا: ' + title(), 62, false), put = (r, h, L, den) => { h.forEach((t, i) => { const c = wi.getCell(r, i + 1); c.value = t; c.font = { bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = fill('FF1F4F8B'); c.border = border; c.alignment = { horizontal: i ? 'center' : 'right' }; }); L.forEach((x, k) => [x[0], x[1], x[1] / den].forEach((v, i) => { const c = wi.getCell(r + 1 + k, i + 1); c.value = v; c.border = border; c.alignment = { horizontal: i ? 'center' : 'right' }; c.numFmt = i === 2 ? '0.0%' : '#,##0'; })); if (L.length) wi.addConditionalFormatting({ ref: `B${r + 1}:B${r + L.length}`, rules: [{ type: 'dataBar', priority: r, cfvo: [{ type: 'num', value: 0 }, { type: 'max' }], color: { argb: 'FF7FB2E5' }, gradient: false }] }); return r + L.length + 2; };
+  wi.getRow(4).height = 24; wi.getColumn(2).width = 24; let at = put(12, ['الفئة', 'العدد', 'النسبة'], CATS.map((c, i) => [full[i], D.cats[i]]), all); if (!S.m) put(at, ['أعلى 10 بلديات', 'العدد', 'النسبة'], D.munis.filter(m => m.v).slice(0, 10).map(m => [m.name, m.v]), D.total || 1);
   let ws = sheet('تجميعي', ['البلدية', ...h], A, 'إحصائية التطعيم ضد الإنفلونزا: ' + title(), 26); totalRow(ws, A.length, h.length + 1, 2);
   const dd = D.days.filter(x => D.rows.some(r => r.date === x.d)), Y = dd.map((x, k) => line(x.d, x.n, k)); ws = sheet('يومي', ['التاريخ', ...h], Y, 'التطعيمات يومًا بيوم: ' + title(), 16); totalRow(ws, Y.length, h.length + 1, 2);
-  const rs = [...D.rows].sort((a, b) => a.date.localeCompare(b.date) || muniName(a.muni).localeCompare(muniName(b.muni), 'ar')), Z = rs.map((r, k) => { const l = line(muniName(r.muni), r.n, k); if (!one) l[l.length - 1] = { formula: `SUM(C${5 + k}:J${5 + k})`, result: r.total }; l.splice(1, 0, r.date); return l; }); ws = sheet('التقارير', ['البلدية', 'التاريخ', ...h], Z, 'تقارير البلديات اليومية: ' + title(), 26); totalRow(ws, Z.length, h.length + 2, 3); ws.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4 + Math.max(1, Z.length), column: h.length + 2 } };
+  const rs = [...D.rows].sort((a, b) => a.date.localeCompare(b.date) || muniName(a.muni).localeCompare(muniName(b.muni), 'ar')), Z = rs.map((r, k) => { const l = line(muniName(r.muni), r.n, k); if (!one) l[l.length - 1] = { formula: `SUM(C${5 + k}:${col(cx.length + 2)}${5 + k})`, result: sum(cx.map(i => r.n[i])) }; l.splice(1, 0, r.date); return l; }); ws = sheet('التقارير', ['البلدية', 'التاريخ', ...h], Z, 'تقارير البلديات اليومية: ' + title(), 26); totalRow(ws, Z.length, h.length + 2, 3); ws.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4 + Math.max(1, Z.length), column: h.length + 2 } };
   wb.calcProperties.fullCalcOnLoad = true; return wb;
 };
 $('xl').onclick = async () => { const b = $('xl'); b.disabled = true; try { await lib(); save(new Blob([await book().xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), fname() + '.xlsx'); } catch (e) { console.error(e); $('stat').textContent = 'تعذّر إنشاء ملف Excel. حدّث الصفحة وحاول مرة أخرى.'; } b.disabled = false; };
@@ -228,6 +301,7 @@ const report = () => {
   const l = D.munis.filter(m => !S.m || m.id === S.m).sort((a, b) => b.v - a.v);
   $('rep').innerHTML = `<header><p>دولة ليبيا<b>وزارة الصحة</b></p><img src="logo.png" alt=""></header>${DEMO ? '<p class="demo">بيانات تجريبية غير حقيقية</p>' : ''}<h1>تقرير تطعيم الإنفلونزا: ${esc(title())}</h1><p>${period(D)}. أُعدّ التقرير يوم ${longDate(today())}.</p><dl class="k">${kpis(D)}</dl><h2>التطعيمات يومًا بيوم</h2><svg viewBox="0 0 720 170">${chart(D, 720, 170)}</svg><h2>حسب الفئة</h2>${cbars(D, false)}<h2>${S.m ? 'التفصيل اليومي' : 'حسب البلدية والفئة'}</h2><table><thead><tr><th>${S.m ? 'التاريخ' : 'البلدية'}</th>${CATS.map((_, i) => `<th>${cname(i)}</th>`).join('')}<th>المجموع</th></tr></thead><tbody>${(S.m ? D.days.filter(x => sum(x.n)).map(x => [longDate(x.d), x.n]) : l.map(m => [esc(m.name), m.n])).map(r => `<tr><td class="nm">${r[0]}</td>${r[1].map(v => `<td>${fmt(v)}</td>`).join('')}<td class="t">${fmt(sum(r[1]))}</td></tr>`).join('')}<tr class="sum"><td class="nm">المجموع</td>${D.cats.map(v => `<td>${fmt(v)}</td>`).join('')}<td>${fmt(sum(D.cats))}</td></tr></tbody></table>`;
 };
+$('xl2').onclick = () => $('xl').click(); $('pdf2').onclick = () => $('pdf').click();
 $('pdf').onclick = async () => { report(); await Promise.all([...$('rep').querySelectorAll('img')].map(i => i.decode().catch(() => {}))); const t = document.title; document.title = fname(); addEventListener('afterprint', () => { document.title = t; }, { once: true }); print(); };
 addEventListener('beforeprint', () => { if (D) report(); });
 
@@ -255,7 +329,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
 const links = [...document.querySelectorAll('#nav a')], spy = () => { if ($('dash').hidden) return; let c = links[0]; for (const a of links) if (document.querySelector(a.getAttribute('href')).getBoundingClientRect().top < 160) c = a; if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) c = links[links.length - 1]; links.forEach(a => a.setAttribute('aria-current', a === c)); };
 addEventListener('scroll', spy, { passive: true });
 const ro = new ResizeObserver(drawDay); ro.observe($('day'));
-$('login').hidden = DEMO;
+$('login').hidden = DEMO; if (!DEMO) Sync.watch('admin', [$('lk1'), $('lk2')]); else $('lk2').hidden = true;
 if (DEMO) { // بيانات تجريبية للمعاينة فقط: admin.html?demo
   let z = 7; const rnd = () => (z = z * 16807 % 2147483647) / 2147483647, t = today(); $('demo').hidden = false; $('ref').hidden = $('out').hidden = true;
   MUNIS.forEach(m => { const k = 3 + rnd() ** 3 * 120; for (let d = 20; d >= 0; d--) { const dt = addDays(t, -d); if (rnd() < (asDate(dt).getUTCDay() === 5 ? .93 : .14)) continue; const n = [.07, .03, .15, .19, .3, .15, .05, .06].map(w => Math.round(k * w * (.4 + rnd() * 1.3) * (1 + (20 - d) / 25))); S.rows.push({ id: dt + '_' + m[0], date: dt, muni: m[0], n, total: sum(n), at: dt + 'T1' + Math.floor(rnd() * 9) + ':20:00Z', deleted: false }); } });

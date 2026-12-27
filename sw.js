@@ -1,8 +1,8 @@
 importScripts('firebase-config.js', 'sync.js');
-const CACHE = 'flu-stats-v3';
+const CACHE = 'flu-stats-v4';
 const FILES = ['./', 'base.css', 'data.js', 'sync.js', 'firebase-config.js', 'logo.png', 'family.svg', 'wave.svg', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('flu-stats-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 
@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   const name = url.pathname.slice(scope.pathname.length), key = name === '' || name === 'index.html' ? './' : name;
   if (!FILES.includes(key)) return;
   const saved = () => caches.open(CACHE).then(c => c.match(key));
-  const fresh = fetch(e.request).then(async r => { if (r.ok) await (await caches.open(CACHE)).put(key, r.clone()); return r; });
+  const fresh = fetch(url.href, { cache: 'no-cache' }).then(async r => { if (r.ok) await (await caches.open(CACHE)).put(key, r.clone()); return r; });
   e.waitUntil(fresh.catch(() => {}));
   const slow = new Promise(ok => setTimeout(ok, 3500)).then(saved).then(r => r || fresh);
   e.respondWith(Promise.race([fresh, slow]).catch(async () => (await saved()) || Response.error()));

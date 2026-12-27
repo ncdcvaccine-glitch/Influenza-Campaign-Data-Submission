@@ -106,8 +106,25 @@ const Sync = (() => {
     }
     return [...rows.values()];
   };
-  const mark = (id, deleted) => commit('admin', () => [{ update: { name: ROOT + '/reports/' + id, fields: { deleted: { booleanValue: deleted } } }, updateMask: { fieldPaths: ['deleted'] }, updateTransforms: stamp, currentDocument: { exists: true } }]);
+  // حذف واستعادة مجموعة تقارير، على دفعات
+  const each = async (ids, make, done) => { for (let i = 0; i < ids.length; i += 100) { const part = ids.slice(i, i + 100); await commit('admin', () => part.map(make)); if (done) await done(part); } };
+  const markMany = (ids, deleted) => each(ids, id => ({ update: { name: ROOT + '/reports/' + id, fields: { deleted: { booleanValue: deleted } } }, updateMask: { fieldPaths: ['deleted'] }, updateTransforms: stamp, currentDocument: { exists: true } }));
+  const purge = ids => each(ids, id => ({ delete: ROOT + '/reports/' + id }), part => tx('cache', 'readwrite', o => { part.forEach(id => o.delete(id)); }));
+  // حالة الاتصال الفعلية بـ Firebase، وليس بالشبكة فقط
+  const ping = async who => {
+    if (!ready) return 'config';
+    if (!navigator.onLine) return 'off';
+    try { await auth(who); } catch (e) { return e.status ? 'config' : 'off'; }
+    const c = new AbortController(), timer = setTimeout(() => c.abort(), 10000);
+    try { await fetch(new URL(STORE).origin + '/', { mode: 'no-cors', cache: 'no-store', signal: c.signal }); return 'on'; } catch { return 'off'; } finally { clearTimeout(timer); }
+  };
+  const LINK = { on: 'متصل', off: 'غير متصل', config: 'خطأ في الربط بـ Firebase', wait: 'جارٍ الاتصال' };
+  const watch = (who, els) => {
+    const show = s => els.forEach(e => { e.className = 'link ' + s; e.textContent = LINK[s]; });
+    const go = async () => { if (!document.hidden) show(await ping(who)); };
+    show('wait'); go(); addEventListener('online', go); addEventListener('offline', () => show('off')); document.addEventListener('visibilitychange', go); setInterval(go, 30000); return go;
+  };
   const forget = () => tx('cache', 'readwrite', o => { o.clear(); });
 
-  return { ready, get, all, put, flush, login, pull, mark, forget };
+  return { ready, get, all, put, flush, login, pull, markMany, purge, watch, forget };
 })();
