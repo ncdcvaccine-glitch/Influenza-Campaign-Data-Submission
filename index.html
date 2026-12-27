@@ -58,6 +58,8 @@ dialog h2{font-size:23px;font-weight:900;color:var(--blue);line-height:1.4}
 #mlist button{border:0;background:var(--sky);color:var(--deep);border-radius:12px;min-height:52px;font-weight:800;padding:6px 10px;line-height:1.35}
 .log li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:13px 0;border-bottom:1px solid var(--line)}.log b{font-weight:800;color:var(--deep)}.log strong{font-size:22px;font-weight:900;line-height:1.3}
 .log span{font-size:14px;font-weight:700;color:#0d6b5b}.log .w{color:#7a5900}.log .x{color:#a81f2a}.log em{font-style:normal;font-size:14px;color:var(--mute)}
+.done{text-align:center;padding:28px 22px 22px}.done svg{width:104px;height:104px;margin:0 auto 10px}.done h2{font-size:30px}.done.on h2{color:#0b6b34}.done.wait h2{color:#7a5900}.done.bad h2{color:var(--red)}.done p{font-weight:600;line-height:1.7}.done .sumup{background:var(--sky);border-radius:16px;padding:10px 14px;margin:14px 0 18px;font-weight:800;color:var(--deep)}.done .sumup b{display:block;font-size:34px;font-weight:900;line-height:1.25}.done .btn{width:100%}.done.on circle{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;transform-origin:52px 52px}.done.on path{stroke-dasharray:70;animation:tick .4s .25s ease-out both}.done.busy svg{animation:spin 1s linear infinite}
+@keyframes pop{from{transform:scale(.3)}}@keyframes tick{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -89,6 +91,8 @@ dialog h2{font-size:23px;font-weight:900;color:var(--blue);line-height:1.4}
 
 <dialog id="pick" aria-labelledby="pt"><h2 id="pt">اختر بلديتك</h2><input id="mq" type="search" placeholder="ابحث باسم البلدية" aria-label="ابحث باسم البلدية"><div id="mlist"></div></dialog>
 <dialog id="rev" aria-labelledby="rt"><h2 id="rt"></h2><p id="rd"></p><dl class="rv" id="rl"></dl><div class="two"><button class="btn" id="send" type="button">إرسال</button><button class="btn ghost" id="back" type="button">تعديل</button></div></dialog>
+
+<dialog id="done" class="done" aria-labelledby="dh"><div id="di"></div><h2 id="dh"></h2><p id="dm"></p><p class="sumup" id="ds"></p><button class="btn alt" id="dok" type="button">حسنًا</button></dialog>
 
 <script src="firebase-config.js?v=4"></script>
 <script src="data.js?v=4"></script>
@@ -127,11 +131,19 @@ inputs.forEach((x, i) => {
 $('form').addEventListener('submit', e => e.preventDefault());
 
 const STATE = r => r.sent ? ['وصل إلى الإدارة', '', 'ok'] : r.err === 'denied' || r.err === 'server' ? ['لم يقبله الخادم، سيُعاد الإرسال', 'x', 'bad'] : ['محفوظ في الهاتف، بانتظار الإنترنت', 'w', ''];
+// رسالة تأكيد الإرسال
+const ICON = { on: '<circle cx="52" cy="52" r="48" fill="#17a34a"/><path d="M30 54l15 15 30-32" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>', wait: '<circle cx="52" cy="52" r="48" fill="#ffd84d"/><path d="M52 26v28l17 11" fill="none" stroke="#163a69" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>', bad: '<circle cx="52" cy="52" r="48" fill="#c92a35"/><path d="M52 28v30M52 74v1" stroke="#fff" stroke-width="10" stroke-linecap="round"/>', busy: '<circle cx="52" cy="52" r="42" fill="none" stroke="#d5e2ec" stroke-width="10"/><path d="M52 10a42 42 0 0 1 42 42" fill="none" stroke="#1f4f8b" stroke-width="10" stroke-linecap="round"/>' };
+const tell = (kind, head, text, r) => { const d = $('done'); d.className = 'done ' + kind; $('di').innerHTML = '<svg viewBox="0 0 104 104" aria-hidden="true">' + ICON[kind] + '</svg>'; $('dh').textContent = head; $('dm').textContent = text; $('ds').hidden = !r; if (r) $('ds').innerHTML = esc(r.name) + '، ' + longDate(r.date) + '<b>' + fmt(r.total) + '</b>'; if (!d.open) d.showModal(); };
+$('dok').addEventListener('click', () => $('done').close());
+let sending = false, waiting = new Set();
 const paint = async () => {
   $('mname').textContent = muni ? muniName(muni) : 'اختر البلدية'; $('mchg').textContent = muni ? 'تغيير' : 'اختيار'; $('date').textContent = longDate(day);
   $('t1').setAttribute('aria-selected', tab === 1); $('t2').setAttribute('aria-selected', tab === 2);
   $('form').hidden = $('foot').hidden = tab !== 1; $('log').hidden = tab !== 2;
   const all = (await Sync.all('reports')).sort((a, b) => b.date.localeCompare(a.date) || b.savedAt - a.savedAt), left = all.filter(r => !r.sent).length, r = all.find(x => x.key === key());
+  // تقارير كانت محفوظة ووصلت الآن
+  const came = all.filter(x => x.sent && waiting.has(x.key)); waiting = new Set(all.filter(x => !x.sent).map(x => x.key));
+  if (came.length && !sending && !document.querySelector('dialog[open]:not(#done)')) tell('on', 'تم الإرسال', came.length === 1 ? 'وصل تقريرك المحفوظ إلى الإدارة.' : 'وصلت تقاريرك المحفوظة إلى الإدارة، وعددها ' + came.length + '.', came.length === 1 ? came[0] : null);
   const n = $('note'); n.className = 'note';
   if (tab === 1 && r) { const s = STATE(r); n.classList.add(s[2] || 'w'); n.textContent = 'تقرير اليوم: ' + s[0] + '. لتصحيحه عدّل الأرقام وأرسل مرة أخرى.'; n.hidden = false; }
   else if (left) { n.innerHTML = 'لديك ' + (left === 1 ? 'تقرير واحد لم يُرسل' : left === 2 ? 'تقريران لم يُرسلا' : left + (left > 10 ? ' تقريرًا لم تُرسل' : ' تقارير لم تُرسل')) + ' بعد. ستُرسل تلقائيًا عند توفر الإنترنت. '; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'إرسال الآن'; b.onclick = () => flush(); n.append(b); n.hidden = false; }
@@ -174,13 +186,17 @@ $('send').addEventListener('click', async () => {
   if (!pending) return;
   // التاريخ يُضبط لحظة الإرسال: إذا انتصف الليل أثناء المراجعة يبدأ يوم جديد
   if (pending.date !== today()) { $('rev').close(); pending = null; await load(); $('note').textContent = 'بدأ يوم جديد. أدخل أعداد اليوم.'; $('note').hidden = false; return; }
-  const p = pending; pending = null; $('send').disabled = true;
+  const p = pending; pending = null; $('send').disabled = true; sending = true;
   try {
     await Sync.put('reports', { ...p, savedAt: Date.now(), sent: false, sentAt: 0, err: '' });
     try { localStorage.removeItem('draft_' + p.key); } catch {}
-    $('rev').close(); scrollTo(0, 0); await paint(); later(); await flush();
-  } catch { $('rev').close(); $('note').className = 'note bad'; $('note').textContent = 'تعذّر الحفظ في الهاتف. أفرغ مساحة ثم حاول مرة أخرى.'; $('note').hidden = false; }
-  $('send').disabled = false;
+    $('rev').close(); scrollTo(0, 0); tell('busy', 'جارٍ الإرسال…', 'انتظر لحظات من فضلك.', p); await paint(); later(); await flush();
+    const r = await Sync.get('reports', p.key);
+    if (r.sent) tell('on', 'تم الإرسال', 'وصل التقرير إلى الإدارة. شكرًا لك.', r);
+    else if (r.err === 'denied' || r.err === 'server') tell('bad', 'لم يكتمل الإرسال', 'التقرير محفوظ في هاتفك وسيُعاد إرساله. إذا تكررت الرسالة، أبلغ الإدارة.', r);
+    else tell('wait', 'حُفظ في الهاتف', 'لا يوجد اتصال الآن. سيُرسل التقرير تلقائيًا عند عودة الإنترنت.', r);
+  } catch { $('rev').close(); if ($('done').open) $('done').close(); $('note').className = 'note bad'; $('note').textContent = 'تعذّر الحفظ في الهاتف. أفرغ مساحة ثم حاول مرة أخرى.'; $('note').hidden = false; }
+  $('send').disabled = false; sending = false;
 });
 $('t1').addEventListener('click', () => { tab = 1; paint(); }); $('t2').addEventListener('click', () => { tab = 2; paint(); });
 
