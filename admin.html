@@ -17,7 +17,6 @@ aside img.lg{width:100%;background:#fff;border-radius:14px;padding:8px}#rep head
 aside{position:sticky;top:0;height:100vh;background:var(--blue);color:#fff;display:flex;flex-direction:column;gap:4px;padding:16px 14px 0;overflow:auto}
 aside p{font-weight:700;font-size:14px;line-height:1.4;text-align:center;margin:8px 0 10px}aside p b{display:block;font-size:20px;font-weight:900}
 aside .link{align-self:center;margin-bottom:8px}#login .link{justify-self:center}
-aside .by{margin:auto 0 0;padding:14px 0 16px;font-size:15px;font-weight:800;color:var(--sun)}#login .by{font-size:20px;font-weight:700;margin-top:6px}
 aside nav{display:grid;gap:3px}aside nav a,aside .sb{display:flex;align-items:center;gap:11px;min-height:42px;padding:4px 14px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;border:0;background:none;width:100%;text-align:start;font-size:15.5px}aside nav a:hover,aside .sb:hover{background:#ffffff1f}aside nav a[aria-current=true]{background:#fff;color:var(--blue);font-weight:900}
 aside svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}aside hr{border:0;border-top:1px solid #ffffff33;width:100%;margin:8px 0}
 
@@ -62,7 +61,7 @@ footer{margin-top:20px;text-align:center;color:var(--mute);font-weight:700}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.tools .btn{min-height:42px;font-size:15px;padding:4px 18px}.tools .del{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
 .rows input{width:22px;height:22px;accent-color:var(--red)}.rows td button.u{color:var(--blue)}#dw{width:100%;height:50px;border:2px solid var(--red);border-radius:12px;padding:0 14px;margin-bottom:14px;font-size:18px}
 @media(max-width:1000px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}.cr{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.inds{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){#dash{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}aside .lg{max-width:230px}aside nav,aside hr{display:none}aside .by{grid-column:1/-1;margin:0;padding:4px 0}main{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:first-child{grid-column:1/-1}.flt{position:static;border-radius:18px}.flt label{flex-basis:140px}#login{grid-template-columns:minmax(0,1fr);align-content:center;gap:16px}#login .l img{width:170px}}
+@media(max-width:1000px){#dash{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}aside .lg{max-width:230px}aside nav,aside hr{display:none}main{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:first-child{grid-column:1/-1}.flt{position:static;border-radius:18px}.flt label{flex-basis:140px}#login{grid-template-columns:minmax(0,1fr);align-content:center;gap:16px}#login .l img{width:170px}}
 @media(max-width:600px){.hero{padding:16px 18px}.hero::after{width:104px;height:113px;left:10px;bottom:auto;top:84px}.camp{font-size:14px}}
 /* التقرير المطبوع */
 #rep{display:none}
@@ -74,7 +73,7 @@ footer{margin-top:20px;text-align:center;color:var(--mute);font-weight:700}
 </style>
 </head>
 <body>
-<div id="login"><div class="l"><img src="family.svg" alt=""><b>احمِ نفسك <em>وعائلتك</em></b><p class="by">إعداد: د. محمد الجرنازي</p></div><form id="lf"><img src="logo.png" alt="المركز الوطني لمكافحة الأمراض – ليبيا"><h1>إدارة إحصائية التطعيم</h1><span class="link" id="lk1" role="status"></span><label for="pin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required><p id="lerr" role="alert"></p><button class="btn" id="lgo">دخول</button></form><div class="wave"></div></div>
+<div id="login"><div class="l"><img src="family.svg" alt=""><b>احمِ نفسك <em>وعائلتك</em></b></div><form id="lf"><img src="logo.png" alt="المركز الوطني لمكافحة الأمراض – ليبيا"><h1>إدارة إحصائية التطعيم</h1><span class="link" id="lk1" role="status"></span><label for="pin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" required><p id="lerr" role="alert"></p><button class="btn" id="lgo">دخول</button></form><div class="wave"></div></div>
 
 <div id="dash" hidden>
   <aside>
@@ -93,7 +92,6 @@ footer{margin-top:20px;text-align:center;color:var(--mute);font-weight:700}
     <button class="sb" id="inst" type="button" hidden><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 8v5M9.500 11l2.500 2.500 2.500-2.500"/></svg>تثبيت على الجهاز</button>
     <button class="sb" id="ref" type="button"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg>تحديث البيانات</button>
     <button class="sb" id="out" type="button"><svg viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/></svg>خروج</button>
-    <p class="by">إعداد: د. محمد الجرنازي</p>
   </aside>
   <div class="pg" id="over">
   <p class="camp"><span>الحملة الوطنية للتطعيم ضد</span><span>مرض الإنفلونزا الموسمية</span></p>
@@ -118,7 +116,7 @@ footer{margin-top:20px;text-align:center;color:var(--mute);font-weight:700}
     <section class="full" id="s-rows"><div class="bar"><h2 id="rh"></h2><div class="sw" id="view"><button type="button" data-v="0">الواردة</button><button type="button" data-v="1" id="tb1"></button></div></div><p class="sub" id="rsub"></p>
       <div class="tools"><button class="btn" id="bsel" type="button"></button><button class="btn del" id="ball" type="button"></button><button class="btn alt" id="bback" type="button"></button></div><div class="sc" style="max-height:420px"><table class="rows" id="rows"></table></div></section>
   </main>
-  <footer>المركز الوطني لمكافحة الأمراض – ليبيا<br>إعداد: د. محمد الجرنازي</footer>
+  <footer>المركز الوطني لمكافحة الأمراض – ليبيا</footer>
   </div>
 </div>
 <div class="tip" id="tip" hidden></div>
